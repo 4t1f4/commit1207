@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SYSTEM://MEMORY</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="custom-cursor"></div>
+    <div id="custom-cursor-blur"></div>
+    <div id="particles-js"></div>
+    <div id="word-matrix"></div>
+
+    <div class="system-container">
+        
+
+
+        <section id="view-1" class="view-section active">
+            <div class="glass-panel auth-box">
+                <div class="panel-header">
+                    <div class="window-dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
+                    <span>SECURE_AUTH_LAYER_V2.8</span>
+                </div>
+                <h1 class="auth-title accent-text">SYSTEM://MEMORY</h1>
+                <p class="auth-subtitle">"Some records are accessible only to the person they belong to."</p>
+                
+                <div class="input-group">
+                    <label class="input-label">Authentication Token</label>
+                    <input type="text" id="authToken" class="input-field" placeholder="DD-MM-YYYY" autocomplete="off" maxlength="10">
+                </div>
+                <button type="button" class="system-btn" id="submitAuthBtn">DECRYPT KEY</button>
+                
+                <div class="error-log" id="authError"></div>
+                
+                <div class="loader-sequence" id="authLoader">
+                    <div class="loader-line">> Initializing Memory Kernel...</div>
+                    <div class="loader-line">> Loading Modules...</div>
+                    <div class="loader-line">> Importing Libraries...</div>
+                    <div class="loader-line">> Checking Dependencies...</div>
+                    <div class="loader-line">> Identity Confirmed...</div>
+                </div>
+            </div>
+        </section>
+
+
+
+
+
+
+        <section id="view-2" class="view-section">
+            <div class="glass-panel">
+                <div class="panel-header">
+                    <div class="window-dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
+                    <span>root@memory_vault:~</span>
+                </div>
+                <h3 class="mono-text accent-text" style="margin-bottom: 0.5rem;"><i class="fa-solid fa-terminal"></i> FILE SYSTEM MONITOR</h3>
+                <p class="mono-text" style="color: var(--text-muted); font-size:0.8rem; margin-bottom: 2rem;">Directory: /root/storage/</p>
+                
+                <div class="explorer-layout">
+                    <div class="explorer-item folder" onclick="restrictFolder('src/')">
+                        <i class="fa-solid fa-folder-closed"></i>
+                        <div class="explorer-name">src/</div>
+                        <div class="explorer-status">Restricted</div>
+                    </div>
+                    <div class="explorer-item folder" onclick="restrictFolder('assets/')">
+                        <i class="fa-solid fa-folder-closed"></i>
+                        <div class="explorer-name">assets/</div>
+                        <div class="explorer-status">Restricted</div>
+                    </div>
+                    <div class="explorer-item folder" onclick="restrictFolder('logs/')">
+                        <i class="fa-solid fa-folder-closed"></i>
+                        <div class="explorer-name">logs/</div>
+                        <div class="explorer-status">Restricted</div>
+                    </div>
+                    <div class="explorer-item folder" style="border-color: rgba(0,242,254,0.3);" onclick="switchView(3)">
+                        <i class="fa-solid fa-folder-open" style="color: var(--neon-blue);"></i>
+                        <div class="explorer-name accent-text">archive/</div>
+                        <div class="explorer-status">Granted</div>
+                    </div>
+                    <div class="explorer-item folder" onclick="restrictFolder('config/')">
+                        <i class="fa-solid fa-folder-closed"></i>
+                        <div class="explorer-name">config/</div>
+                        <div class="explorer-status">Restricted</div>
+                    </div>
+                </div>
+                <div class="error-log" id="folderError" style="margin-top:2rem;"></div>
+            </div>
+        </section>
+
+
+
+
+
+
+        <section id="view-3" class="view-section">
+            <div class="glass-panel">
+                <div class="panel-header">
+                    <div class="window-dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
+                    <span>root@memory_vault:~/archive</span>
+                </div>
+                <button class="nav-back-btn" onclick="switchView(2)"><i class="fa-solid fa-arrow-left"></i> cd ..</button>
+                <h3 class="mono-text accent-text" style="margin-bottom: 1.5rem;">Index allocation map</h3>
+                
+                <div class="explorer-layout">
+                    <div class="explorer-item file" onclick="restrictFile('01-01.mem')">
+                        <i class="fa-regular fa-file-code"></i>
+                        <div class="explorer-name">01-01.mem</div>
+                        <div class="explorer-status">Null reference</div>
+                    </div>
+                    <div class="explorer-item file" onclick="restrictFile('14-02.mem')">
+                        <i class="fa-regular fa-file-code"></i>
+                        <div class="explorer-name">14-02.mem</div>
+                        <div class="explorer-status">Null reference</div>
+                    </div>
+                    <div class="explorer-item file" style="border-color: rgba(0,242,254,0.4);" onclick="openValidRecord()">
+                        <i class="fa-solid fa-file-code" style="color: var(--neon-blue); filter: drop-shadow(0 0 5px rgba(0,242,254,0.4));"></i>
+                        <div class="explorer-name accent-text">12-07.mem</div>
+                        <div class="explorer-status">Valid Target</div>
+                    </div>
+                    <div class="explorer-item file" onclick="restrictFile('31-12.mem')">
+                        <i class="fa-regular fa-file-code"></i>
+                        <div class="explorer-name">31-12.mem</div>
+                        <div class="explorer-status">Null reference</div>
+                    </div>
+                </div>
+                <div class="error-log" id="fileError" style="margin-top:2rem;"></div>
+            </div>
+        </section>
+
+
+
+
+
+
+        <section id="view-4" class="view-section">
+            <div class="glass-panel">
+                <div class="panel-header">
+                    <div class="window-dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
+                    <span>BLOCK_READER://1207.MEM</span>
+                </div>
+                
+                <div class="record-metrics">
+                    <div class="metric-block">
+                        <div class="metric-label">Record ID</div>
+                        <div class="metric-value">1207</div>
+                    </div>
+                    <div class="metric-block">
+                        <div class="metric-label">System State</div>
+                        <div class="status-checklist">
+                            <span class="check-item"><i class="fa-solid fa-circle-check"></i> Stored</span>
+                            <span class="check-item"><i class="fa-solid fa-circle-check"></i> Remembered</span>
+                            <span class="check-item"><i class="fa-solid fa-circle-check"></i> Preserved</span>
+                            <span class="check-item"><i class="fa-solid fa-circle-check"></i> Never Deleted</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="type-container" id="textSequence1"></div>
+
+                <div class="step-footer">
+                    <span style="font-family: var(--font-mono); font-size:0.75rem; color:var(--text-muted)">Buffer stream confirmed.</span>
+                    <button class="system-btn" style="width:auto; padding: 0.5rem 1.5rem;" onclick="switchView(5)">CONTINUE ></button>
+                </div>
+            </div>
+        </section>
+
+
+
+
+
+        <section id="view-5" class="view-section">
+            <div class="glass-panel">
+                <div class="panel-header">
+                    <div class="window-dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
+                    <span>git-version-control</span>
+                </div>
+                
+                <div class="git-log-title">Repository Commit History</div>
+                
+                <div class="commit-node">
+                    <div class="mono-text"><span class="commit-sha">commit a72f9e</span></div>
+                    <div class="mono-text"><span class="commit-msg">Record Created</span></div>
+                </div>
+                <div class="commit-node">
+                    <div class="mono-text"><span class="commit-sha">commit b29d8f</span></div>
+                    <div class="mono-text"><span class="commit-msg">Memory Updated</span></div>
+                </div>
+                <div class="commit-node" style="padding-bottom: 0;">
+                    <div class="mono-text"><span class="commit-sha">commit c18aa3</span></div>
+                    <div class="mono-text"><span class="commit-msg">No Changes Detected</span></div>
+                </div>
+
+                <div class="terminal-block">
+                    <div class="terminal-line"><span class="term-prompt">guest@system_logs:~$</span> memory --search important</div>
+                    <div class="terminal-line term-out">Searching...</div>
+                    <div class="terminal-line term-success">1 record found.</div>
+                    <div class="terminal-line" style="margin-top:1rem;"><span class="term-prompt">guest@system_logs:~$</span> open record</div>
+                    <div class="terminal-line term-out">Opening...</div>
+                    <div class="terminal-line term-success">Record loaded successfully.</div>
+                </div>
+
+                <div class="step-footer">
+                    <span></span>
+                    <button class="system-btn" style="width:auto; padding: 0.5rem 1.5rem;" onclick="switchView(6)">READ OBJECTS ></button>
+                </div>
+            </div>
+        </section>
+
+
+
+
+
+
+        <section id="view-6" class="view-section">
+            <div class="glass-panel">
+                <div class="panel-header">
+                    <div class="window-dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
+                    <span>compiled_dependencies</span>
+                </div>
+                <h3 class="mono-text accent-text">Core Objects Mapping</h3>
+                <p style="font-size: 0.8rem; color: var(--text-muted); font-family: var(--font-mono); margin-bottom: 1rem;">Structural logical models parsed across runtime environments.</p>
+
+                <div class="cards-container">
+                    <div class="code-card" data-aos="fade-up" data-aos-delay="100">
+                        <div class="card-top">
+                            <span><i class="fa-solid fa-code"></i> humaira.cpp</span>
+                            <i class="fab fa-cpp"></i>
+                        </div>
+                        <div class="code-display">class Humaira {
+public:
+    bool memorable = true;
+    bool replaceable = false;
+    string status = "Persisted";
+};</div>
+                    </div>
+                    <div class="code-card" data-aos="fade-up" data-aos-delay="200">
+                        <div class="card-top">
+                            <span><i class="fa-solid fa-code"></i> connection.py</span>
+                            <i class="fab fa-python"></i>
+                        </div>
+                        <div class="code-display">def establish_link():
+    runtime = "continuous"
+    shared_data = float('inf')
+    while True:
+        if disconnect_attempted:
+            return False # Unreachable
+        yield "Reliable"</div>
+                    </div>
+                    <div class="code-card" data-aos="fade-up" data-aos-delay="300">
+                        <div class="card-top">
+                            <span><i class="fa-solid fa-code"></i> archive.js</span>
+                            <i class="fab fa-js"></i>
+                        </div>
+                        <div class="code-display">const memoryState = {
+    id: "12-07",
+    immutable: true,
+    allocation: "Permanent",
+    cache: () => "Never Cleared"
+};
+Object.freeze(memoryState);</div>
+                    </div>
+                </div>
+
+                <div class="step-footer">
+                    <span></span>
+                    <button class="system-btn" style="width:auto; padding: 0.5rem 1.5rem;" onclick="switchView(7)">ACCESS INDEX TIMELINE ></button>
+                </div>
+            </div>
+        </section>
+
+
+
+
+
+
+
+        <section id="view-7" class="view-section">
+            <div class="glass-panel">
+                <div class="panel-header">
+                    <div class="window-dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
+                    <span>chronological_indices</span>
+                </div>
+                <h3 class="mono-text accent-text" style="margin-bottom: 1.5rem;">Log Matrix: 2023 - 2026</h3>
+                
+                <div class="timeline-container">
+                    <div class="timeline-node" data-aos="fade-left">
+                        <div class="timeline-year">2023</div>
+                        <div class="timeline-log" onclick="toggleLog(this)">
+                            <div class="log-header">
+                                <span>LOG_REF: #23A9</span>
+                                <i class="fa-solid fa-chevron-down"></i>
+                            </div>
+                            <div class="log-preview">Initial interactions & common academic spaces</div>
+                            <div class="log-details">
+                                Shared observations, aligning views, structural discussions on projects, and navigating standard routines. Small context elements started mapping onto long-term storage clusters.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-node" data-aos="fade-left">
+                        <div class="timeline-year">2024</div>
+                        <div class="timeline-log" onclick="toggleLog(this)">
+                            <div class="log-header">
+                                <span>LOG_REF: #24F2</span>
+                                <i class="fa-solid fa-chevron-down"></i>
+                            </div>
+                            <div class="log-preview">Unplanned laughter and shared updates</div>
+                            <div class="log-details">
+                                Transitioned into highly natural exchanges. Shared commentary on odd occurrences, sudden inside track jokes, and typical daily routines that somehow became noteworthy indicators of connection.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-node" data-aos="fade-left">
+                        <div class="timeline-year">2025</div>
+                        <div class="timeline-log" onclick="toggleLog(this)">
+                            <div class="log-header">
+                                <span>LOG_REF: #25C8</span>
+                                <i class="fa-solid fa-chevron-down"></i>
+                            </div>
+                            <div class="log-preview">Sustained support matrices through pressure windows</div>
+                            <div class="log-details">
+                                Exchanges during difficult execution timelines and deadlines. Simple validation text chains and casual support systems proved to be completely reliable architecture anchors.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-node" data-aos="fade-left">
+                        <div class="timeline-year">2026</div>
+                        <div class="timeline-log" onclick="toggleLog(this)">
+                            <div class="log-header">
+                                <span>LOG_REF: #26E4</span>
+                                <i class="fa-solid fa-chevron-down"></i>
+                            </div>
+                            <div class="log-preview">Active structural records preserved</div>
+                            <div class="log-details">
+                                Present epoch validation. The current data structures remain fully operational, pristine, and clean of memory fragmentation or logic decay.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step-footer">
+                    <span></span>
+                    <button class="system-btn" style="width:auto; padding: 0.5rem 1.5rem;" onclick="switchView(8)">FINAL BLOCK INITIALIZE ></button>
+                </div>
+            </div>
+        </section>
+
+
+
+
+
+
+        <section id="view-8" class="view-section">
+            <div class="glass-panel">
+                <div class="panel-header">
+                    <div class="window-dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
+                    <span>system_terminal_exit</span>
+                </div>
+
+                <div class="terminal-block">
+                    <div class="terminal-line"><span class="term-prompt">guest@system_logs:~$</span> cat memory.log</div>
+                    <div class="terminal-line" style="color: var(--text-main); margin-top:0.5rem;">
+                        Record: 12-07<br>
+                        Status: Remembered<br>
+                        Deleted: False<br>
+                        Cached: True
+                    </div>
+                </div>
+
+                <div class="closure-block" id="textSequence2"></div>
+
+                <div class="action-container">
+                    <button class="system-btn" style="max-width:240px; border-color: var(--neon-pink); color: var(--neon-pink);" id="closeArchiveBtn">CLOSE ARCHIVE</button>
+                </div>
+            </div>
+        </section>
+
+
+
+
+
+
+        <div class="footer-branding">CORE_DECRYPT_INTERFACE // SECURE METRICS PRIVACY</div>
+    </div>
+
+
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.0.12/typed.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/particles.js/2.0.0/particles.min.js"></script>
+    
+    
+<script src="script.js"></script>
+
+
+</body>
+</html>
