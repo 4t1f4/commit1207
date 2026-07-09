@@ -664,3 +664,224 @@ h1, h2, h3, .mono-text {
     user-select: none;
     will-change: transform;
 }
+
+
+
+@media screen and (max-width:768px){
+
+    body{
+        overflow-x:hidden;
+        cursor:auto;
+    }
+
+    *{
+        cursor:auto !important;
+    }
+
+    #custom-cursor,
+    #custom-cursor-blur{
+        display:none;
+    }
+
+    .system-container{
+        width:100%;
+        padding:20px 12px;
+        justify-content:flex-start;
+    }
+
+    .glass-panel{
+        padding:18px;
+        border-radius:12px;
+    }
+
+    .panel-header{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:8px;
+        margin-bottom:20px;
+    }
+
+    .panel-header span{
+        font-size:12px;
+        word-break:break-word;
+    }
+
+    .auth-title{
+        font-size:28px;
+        letter-spacing:2px;
+    }
+
+    .auth-subtitle{
+        font-size:14px;
+        line-height:1.6;
+    }
+
+    .input-field{
+        font-size:18px;
+        padding:14px;
+    }
+
+    .system-btn{
+        padding:14px;
+        font-size:14px;
+    }
+
+
+
+    .explorer-layout{
+        grid-template-columns:repeat(2,1fr);
+        gap:12px;
+    }
+
+    .explorer-item{
+        padding:18px 10px;
+    }
+
+    .explorer-item i{
+        font-size:34px;
+    }
+
+    .explorer-name{
+        font-size:13px;
+    }
+
+    .explorer-status{
+        font-size:11px;
+    }
+
+
+
+    .record-metrics{
+        grid-template-columns:1fr;
+        gap:20px;
+    }
+
+    .metric-value{
+        font-size:30px;
+    }
+
+    .check-item{
+        font-size:14px;
+    }
+
+
+    .type-container,
+    .closure-block{
+        font-size:15px;
+        line-height:1.8;
+        word-break:break-word;
+    }
+
+    
+
+    .cards-container{
+        grid-template-columns:1fr;
+    }
+
+    .code-display{
+        font-size:12px;
+        white-space:pre-wrap;
+        overflow-wrap:break-word;
+    }
+
+    
+
+    .timeline-container{
+        padding-left:20px;
+    }
+
+    .timeline-node::before{
+        left:-17px;
+    }
+
+    .timeline-year{
+        font-size:18px;
+    }
+
+    .log-header{
+        font-size:12px;
+    }
+
+    .log-preview{
+        font-size:15px;
+    }
+
+    .log-details{
+        font-size:13px;
+    }
+
+    
+
+    .terminal-block{
+        padding:14px;
+        overflow-x:auto;
+    }
+
+    .terminal-line{
+        font-size:12px;
+        white-space:pre-wrap;
+        word-break:break-word;
+    }
+
+
+
+    .step-footer{
+        flex-direction:column;
+        gap:15px;
+        align-items:stretch;
+    }
+
+    .step-footer .system-btn{
+        width:100%;
+    }
+
+    .footer-branding{
+        font-size:10px;
+        letter-spacing:1px;
+        padding-bottom:20px;
+    }
+
+
+
+    .floating-word{
+        font-size:11px;
+        opacity:.18;
+    }
+
+}
+
+
+
+
+@media screen and (max-width:480px){
+
+    .auth-title{
+        font-size:22px;
+    }
+
+    .glass-panel{
+        padding:15px;
+    }
+
+    .explorer-layout{
+        grid-template-columns:1fr;
+    }
+
+    .metric-value{
+        font-size:26px;
+    }
+
+    .terminal-line{
+        font-size:11px;
+    }
+
+    .type-container,
+    .closure-block{
+        font-size:14px;
+    }
+
+    .timeline-year{
+        font-size:16px;
+    }
+
+}

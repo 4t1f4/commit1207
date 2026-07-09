@@ -26,22 +26,46 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
 function initCustomCursor() {
+
+    if(window.innerWidth <= 768){
+        return;
+    }
+
     const cursor = document.getElementById('custom-cursor');
     const blur = document.getElementById('custom-cursor-blur');
-    
-    document.addEventListener('mousemove', (e) => {
-        gsap.to(cursor, { x: e.clientX, y: e.clientY, duration: 0 });
-        gsap.to(blur, { x: e.clientX, y: e.clientY, duration: 0.1 });
+
+    document.addEventListener('mousemove',(e)=>{
+
+        gsap.to(cursor,{
+            x:e.clientX,
+            y:e.clientY,
+            duration:0
+        });
+
+        gsap.to(blur,{
+            x:e.clientX,
+            y:e.clientY,
+            duration:0.1
+        });
+
     });
 
-    document.addEventListener('click', (e) => {
-        let ripple = document.createElement('div');
-        ripple.className = 'ripple';
-        ripple.style.left = `${e.clientX}px`;
-        ripple.style.top = `${e.clientY}px`;
+    document.addEventListener('click',(e)=>{
+
+        let ripple=document.createElement('div');
+
+        ripple.className="ripple";
+        ripple.style.left=e.clientX+"px";
+        ripple.style.top=e.clientY+"px";
+
         document.body.appendChild(ripple);
-        setTimeout(() => ripple.remove(), 800);
+
+        setTimeout(()=>{
+            ripple.remove();
+        },800);
+
     });
+
 }
 
 function initParticles() {
@@ -193,7 +217,7 @@ function resetArchiveSystem() {
 function spawnFloatingWords() {
     const matrixContainer = document.getElementById('word-matrix');
     matrixContainer.innerHTML = ''; 
-    const wordCount = 55; 
+    const wordCount = window.innerWidth <= 768 ? 20 : 55;
     const authBox = document.querySelector('.auth-box');
     const elementsArray = [];
 
@@ -223,6 +247,7 @@ function spawnFloatingWords() {
 
 
 
+    if (window.matchMedia("(pointer: fine)").matches) {
     document.addEventListener('mousemove', (e) => {
         const radius = 80; 
 
@@ -318,4 +343,5 @@ function spawnFloatingWords() {
 
     
     requestAnimationFrame(checkAuthBoxCollisions);
+}
 }
