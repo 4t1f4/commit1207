@@ -141,17 +141,27 @@ function triggerSequencePage4() {
 }
 
 function triggerSequencePage8() {
-    if(typed2) typed2.destroy();
-    document.getElementById('textSequence2').innerHTML = `<span id="typedElement2"></span>`;
-    
+    if (typed2) typed2.destroy();
+
+    document.getElementById('textSequence2').innerHTML =
+        `<span id="typedElement2"></span>`;
+
     typed2 = new Typed('#typedElement2', {
         strings: [
-            '"I\'ve always believed remembering and celebrating are two different things."^1000<br><br>"This isn\'t a celebration."^800<br><br>"It\'s simply acknowledgement."^800<br><br>"Some people quietly become part of your memory."^1000<br><br>"You happened to become one of them."^1200<br><br><span style="color:#ff007f">> System shutting down...<br>> Record preserved.</span>'
+            `"Not every record needs a reason."^1200<br><br>
+            "Some simply stay because deleting them never seemed necessary."^1200<br><br>
+            "Certain dates quietly become part of the system."^1000<br><br>
+            "This happened to be one of them."^1200<br><br>
+            <span style="color:#ff007f">
+            > Saving final snapshot...<br>
+            > Archive integrity verified.<br>
+            > Record preserved.
+            </span>`
         ],
         typeSpeed: 35,
         showCursor: true,
-        cursorChar: '█',
-        contentType: 'html'
+        cursorChar: "█",
+        contentType: "html"
     });
 }
 
